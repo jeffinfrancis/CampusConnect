@@ -1,7 +1,12 @@
-
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
 
 import { useAuth } from "../../context/AuthContext";
 import type { UserRole } from "../../types";
@@ -9,6 +14,7 @@ import type { UserRole } from "../../types";
 const Register = () => {
   const navigate = useNavigate();
   const { register } = useAuth();
+  const reduceMotion = useReducedMotion();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -18,6 +24,30 @@ const Register = () => {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // One page-load sequence: card rises in, then its children follow in order.
+  const card: Variants = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 24 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reduceMotion ? 0 : 0.5,
+        ease: "easeOut",
+        when: "beforeChildren",
+        staggerChildren: reduceMotion ? 0 : 0.07,
+      },
+    },
+  };
+
+  const item: Variants = {
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduceMotion ? 0 : 0.4, ease: "easeOut" },
+    },
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,12 +66,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      const registeredUser = await register(
-        name,
-        email,
-        password,
-        role
-      );
+      const registeredUser = await register(name, email, password, role);
 
       if (registeredUser.role === "student") {
         navigate("/student/dashboard");
@@ -50,9 +75,7 @@ const Register = () => {
       }
     } catch (err) {
       if (axios.isAxiosError(err)) {
-        setError(
-          err.response?.data?.message || "Registration failed."
-        );
+        setError(err.response?.data?.message || "Registration failed.");
       } else {
         setError("Something went wrong. Please try again.");
       }
@@ -63,16 +86,34 @@ const Register = () => {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <h1>Create Account</h1>
-        <p className="auth-subtitle">
+      <motion.div
+        className="auth-card"
+        variants={card}
+        initial="hidden"
+        animate="show"
+      >
+        <motion.h1 variants={item}>Create Account</motion.h1>
+        <motion.p className="auth-subtitle" variants={item}>
           Join CampusEvents and discover campus activities.
-        </p>
+        </motion.p>
 
-        {error && <div className="error-message">{error}</div>}
+        <AnimatePresence>
+          {error && (
+            <motion.div
+              className="error-message"
+              role="alert"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.25 }}
+            >
+              {error}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
+          <motion.div className="form-group" variants={item}>
             <label htmlFor="name">Full Name</label>
             <input
               id="name"
@@ -82,9 +123,9 @@ const Register = () => {
               placeholder="Enter your full name"
               required
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
+          <motion.div className="form-group" variants={item}>
             <label htmlFor="email">Email Address</label>
             <input
               id="email"
@@ -94,9 +135,9 @@ const Register = () => {
               placeholder="Enter your email"
               required
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
+          <motion.div className="form-group" variants={item}>
             <label htmlFor="role">Account Type</label>
             <select
               id="role"
@@ -106,9 +147,9 @@ const Register = () => {
               <option value="student">Student</option>
               <option value="organizer">Organizer</option>
             </select>
-          </div>
+          </motion.div>
 
-          <div className="form-group">
+          <motion.div className="form-group" variants={item}>
             <label htmlFor="password">Password</label>
             <input
               id="password"
@@ -119,9 +160,9 @@ const Register = () => {
               minLength={8}
               required
             />
-          </div>
+          </motion.div>
 
-          <div className="form-group">
+          <motion.div className="form-group" variants={item}>
             <label htmlFor="confirmPassword">Confirm Password</label>
             <input
               id="confirmPassword"
@@ -131,17 +172,22 @@ const Register = () => {
               placeholder="Re-enter your password"
               required
             />
-          </div>
+          </motion.div>
 
-          <button type="submit" disabled={loading}>
+          <motion.button
+            type="submit"
+            disabled={loading}
+            variants={item}
+            whileTap={reduceMotion || loading ? undefined : { scale: 0.97 }}
+          >
             {loading ? "Creating account..." : "Create Account"}
-          </button>
+          </motion.button>
         </form>
 
-        <p className="auth-footer">
+        <motion.p className="auth-footer" variants={item}>
           Already have an account? <Link to="/login">Sign In</Link>
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
     </div>
   );
 };

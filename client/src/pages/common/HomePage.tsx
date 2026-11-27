@@ -1,11 +1,12 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import {
   CalendarDays,
   MapPin,
   ArrowRight,
-  Sparkles,GraduationCap 
+  Sparkles,
+  GraduationCap,
 } from "lucide-react";
 
 import { getAllEvents } from "../../services/eventService";
@@ -14,8 +15,36 @@ import type { Event } from "../../types";
 
 import "./HomePage.css";
 
+// Hero: children fade up one after another when the page loads
+const heroContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
+};
+
+const heroItem: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+// Event cards: staggered reveal when the grid scrolls into view
+const gridContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+const cardItem: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
 const HomePage = () => {
   const { user, isAuthenticated } = useAuth();
+  const reduceMotion = useReducedMotion();
 
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
@@ -46,12 +75,20 @@ const HomePage = () => {
       day: "numeric",
     });
 
+  // When the user prefers reduced motion, show everything immediately
+  const initialState = reduceMotion ? "show" : "hidden";
+
   return (
     <div className="homepage">
       {/* Navigation */}
-      <nav className="home-navbar">
+      <motion.nav
+        className="home-navbar"
+        initial={reduceMotion ? false : { opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
         <Link to="/" className="home-logo">
-          <GraduationCap  size={27} />
+          <GraduationCap size={27} />
           <span>CampusConnect</span>
         </Link>
 
@@ -74,44 +111,62 @@ const HomePage = () => {
             </>
           )}
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Hero Section */}
       <section className="home-hero" id="home">
-        <div className="hero-content">
-          <span className="hero-label">
+        <motion.div
+          className="hero-content"
+          variants={heroContainer}
+          initial={initialState}
+          animate="show"
+        >
+          <motion.span className="hero-label" variants={heroItem}>
             <Sparkles size={16} />
             YOUR CAMPUS, YOUR EXPERIENCES
-          </span>
+          </motion.span>
 
-          <h1>
+          <motion.h1 variants={heroItem}>
             Discover Events.
             <br />
             <span>Create Memories.</span>
-          </h1>
+          </motion.h1>
 
-          <p>
+          <motion.p variants={heroItem}>
             Explore exciting campus events, connect with fellow students,
             and never miss an opportunity to learn, participate, and have fun.
-          </p>
+          </motion.p>
 
-          <div className="hero-actions">
-            <a href="#events" className="hero-primary-button">
+          <motion.div className="hero-actions" variants={heroItem}>
+            <motion.a
+              href="#events"
+              className="hero-primary-button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+            >
               Explore Events <ArrowRight size={18} />
-            </a>
+            </motion.a>
 
             {!isAuthenticated && (
-              <Link to="/register" className="hero-secondary-button">
-                Join CampusEvents
-              </Link>
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+                <Link to="/register" className="hero-secondary-button">
+                  Join CampusEvents
+                </Link>
+              </motion.div>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Events Section */}
       <section className="home-events-section" id="events">
-        <div className="home-section-heading">
+        <motion.div
+          className="home-section-heading"
+          variants={fadeUp}
+          initial={initialState}
+          whileInView="show"
+          viewport={{ once: true, amount: 0.4 }}
+        >
           <div>
             <span className="section-label">WHAT'S HAPPENING</span>
             <h2>Upcoming Campus Events</h2>
@@ -124,7 +179,7 @@ const HomePage = () => {
           <span className="events-count">
             {events.length} Featured Events
           </span>
-        </div>
+        </motion.div>
 
         {loading ? (
           <p className="home-loading">Loading upcoming events...</p>
@@ -135,9 +190,21 @@ const HomePage = () => {
             <p>Check back soon for exciting campus activities!</p>
           </div>
         ) : (
-          <div className="home-events-grid">
+          <motion.div
+            className="home-events-grid"
+            variants={gridContainer}
+            initial={initialState}
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+          >
             {events.map((event) => (
-              <article className="home-event-card" key={event._id}>
+              <motion.article
+                className="home-event-card"
+                key={event._id}
+                variants={cardItem}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
                 <div className="event-card-category">
                   {event.category}
                 </div>
@@ -167,15 +234,21 @@ const HomePage = () => {
                     View Events <ArrowRight size={15} />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         )}
       </section>
 
       {/* Call to Action */}
       {!isAuthenticated && (
-        <section className="home-cta">
+        <motion.section
+          className="home-cta"
+          variants={fadeUp}
+          initial={initialState}
+          whileInView="show"
+          viewport={{ once: true, amount: 0.4 }}
+        >
           <h2>Make Your Campus Experience Count!</h2>
           <p>
             Join CampusEvents and discover what's happening around you.
@@ -183,7 +256,7 @@ const HomePage = () => {
           <Link to="/register" className="cta-button">
             Create Your Account <ArrowRight size={18} />
           </Link>
-        </section>
+        </motion.section>
       )}
 
       {/* Footer */}

@@ -1,5 +1,5 @@
 
-import { useState, type FormEvent } from "react";
+import { useState} from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import {
@@ -68,7 +68,7 @@ const CreateEvent = () => {
     }));
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setError("");

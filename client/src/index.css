@@ -1,3 +1,11 @@
+:root {
+  --brand-gradient: linear-gradient(
+    120deg,
+    #d9f5e4 0%,
+    #bfeacf 50%,
+    #a6dfbd 100%
+  );
+}
 
 * {
   margin: 0;
@@ -7,9 +15,13 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f4f6fb;
+  background: #f3f8f5;
   color: #1e293b;
 }
+
+/* ==============================
+   AUTH PAGES (Login / Register)
+================================ */
 
 .auth-page {
   min-height: 100vh;
@@ -17,7 +29,7 @@ body {
   justify-content: center;
   align-items: center;
   padding: 30px 16px;
-  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  background: var(--brand-gradient);
 }
 
 .auth-card {
@@ -26,13 +38,13 @@ body {
   background: #ffffff;
   padding: 36px;
   border-radius: 14px;
-  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
 }
 
 .auth-card h1 {
   font-size: 28px;
   margin-bottom: 10px;
-  color: #172554;
+  color: #1e4d3a;
 }
 
 .auth-subtitle {
@@ -67,8 +79,8 @@ body {
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  border-color: #3d8b68;
+  box-shadow: 0 0 0 3px rgba(61, 139, 104, 0.15);
 }
 
 .auth-card button {
@@ -76,7 +88,7 @@ body {
   padding: 13px;
   border: none;
   border-radius: 7px;
-  background: #4f46e5;
+  background: #3d8b68;
   color: white;
   font-size: 15px;
   font-weight: 600;
@@ -85,7 +97,7 @@ body {
 }
 
 .auth-card button:hover {
-  background: #4338ca;
+  background: #327457;
 }
 
 .auth-card button:disabled {
@@ -101,19 +113,31 @@ body {
 }
 
 .auth-footer a {
-  color: #4f46e5;
+  color: #3d8b68;
   text-decoration: none;
   font-weight: 600;
 }
 
+/* Shared messages */
+
+.success-message,
 .error-message {
-  background: #fef2f2;
-  color: #b91c1c;
+  padding: 13px 16px;
+  margin: 12px 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.success-message {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #991b1b;
   border: 1px solid #fecaca;
-  padding: 11px;
-  border-radius: 7px;
-  font-size: 13px;
-  margin-bottom: 18px;
 }
 
 .dashboard-placeholder {
@@ -135,18 +159,20 @@ body {
 }
 
 
-/* Dashboard Layout */
+/* ==============================
+   DASHBOARD LAYOUT
+================================ */
 
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
-  background: #f5f7fb;
+  background: #f3f8f5;
 }
 
 .sidebar {
   width: 250px;
   min-width: 250px;
-  background: #172554;
+  background: #1e4d3a;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -167,8 +193,8 @@ body {
   align-items: center;
   gap: 12px;
   padding: 15px 8px;
-  border-top: 1px solid #334477;
-  border-bottom: 1px solid #334477;
+  border-top: 1px solid #3f7360;
+  border-bottom: 1px solid #3f7360;
   margin-bottom: 25px;
 }
 
@@ -176,12 +202,13 @@ body {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #60a5fa;
+  background: #86d3ab;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 18px;
   font-weight: bold;
+  color: #14532d;
 }
 
 .sidebar-user strong,
@@ -195,13 +222,13 @@ body {
 
 .sidebar-user span {
   font-size: 12px;
-  color: #bfdbfe;
+  color: #d1f0de;
   text-transform: capitalize;
   margin-top: 4px;
 }
 
 .nav-heading {
-  color: #93a4c7;
+  color: #a9cbb9;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -229,14 +256,14 @@ body {
 
 .nav-link:hover,
 .nav-link.active {
-  background: #2563eb;
+  background: #3d8b68;
   color: #ffffff;
 }
 
 .sidebar-footer {
   margin-top: auto;
   padding: 20px 8px 0;
-  color: #93a4c7;
+  color: #a9cbb9;
   font-size: 12px;
 }
 
@@ -257,7 +284,7 @@ body {
 
 .dashboard-header h2 {
   margin: 0;
-  color: #172554;
+  color: #1e4d3a;
   font-size: 22px;
 }
 
@@ -339,7 +366,7 @@ body {
 }
 
 .dashboard-welcome h1 {
-  color: #172554;
+  color: #1e4d3a;
   margin-top: 0;
 }
 
@@ -348,7 +375,9 @@ body {
 }
 
 
-/* Student Dashboard */
+/* ==============================
+   STUDENT DASHBOARD
+================================ */
 
 .student-dashboard {
   display: flex;
@@ -359,8 +388,8 @@ body {
 .student-welcome {
   padding: 30px;
   border-radius: 12px;
-  background: linear-gradient(120deg, #1e40af, #3b82f6);
-  color: white;
+  background: var(--brand-gradient);
+  color: #14532d;
 }
 
 .student-welcome h1 {
@@ -370,7 +399,7 @@ body {
 
 .student-welcome p {
   margin: 0;
-  color: #dbeafe;
+  color: #1f5f3f;
   line-height: 1.6;
 }
 
@@ -400,8 +429,8 @@ body {
 }
 
 .stat-icon.blue {
-  background: #dbeafe;
-  color: #2563eb;
+  background: #d1f0de;
+  color: #3d8b68;
 }
 
 .stat-icon.green {
@@ -417,7 +446,7 @@ body {
 .student-stat-card h3 {
   margin: 0 0 5px;
   font-size: 15px;
-  color: #172554;
+  color: #1e4d3a;
 }
 
 .student-stat-card p {
@@ -434,7 +463,7 @@ body {
 
 .section-heading h2 {
   margin: 0 0 6px;
-  color: #172554;
+  color: #1e4d3a;
 }
 
 .section-heading p {
@@ -462,24 +491,29 @@ body {
   margin-bottom: 15px;
 }
 
-.event-category,
-.event-status {
-  font-size: 11px;
-  padding: 6px 10px;
-  border-radius: 20px;
-  background: #eff6ff;
-  color: #1d4ed8;
+.event-category {
+  display: inline-block;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
   text-transform: capitalize;
 }
 
 .event-status {
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 20px;
   background: #dcfce7;
   color: #15803d;
+  text-transform: capitalize;
 }
 
 .event-card h3 {
   margin: 0 0 10px;
-  color: #172554;
+  color: #1e4d3a;
   font-size: 18px;
 }
 
@@ -507,7 +541,7 @@ body {
 .event-register-button {
   width: 100%;
   padding: 11px;
-  background: #2563eb;
+  background: #3d8b68;
   color: white;
   border: none;
   border-radius: 7px;
@@ -554,43 +588,6 @@ body {
 }
 
 
-
-.success-message {
-  color: #15803d;
-  background: #dcfce7;
-  padding: 12px;
-  border-radius: 6px;
-  margin: 12px 0;
-}
-
-.error-message {
-  color: #b91c1c;
-  background: #fee2e2;
-  padding: 12px;
-  border-radius: 6px;
-  margin: 12px 0;
-}
-
-.cancel-button {
-  background: #dc2626;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-top: 12px;
-}
-
-.cancel-button:hover {
-  background: #b91c1c;
-}
-
-.cancel-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-
 /* ==============================
    MY REGISTRATIONS PAGE
 ================================ */
@@ -615,7 +612,7 @@ body {
   margin: 0 0 8px;
   font-size: 28px;
   font-weight: 700;
-  color: #172554;
+  color: #1e4d3a;
 }
 
 .registrations-header p {
@@ -625,8 +622,8 @@ body {
 }
 
 .registration-count {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: #d1f0de;
+  color: #327457;
   padding: 9px 16px;
   border-radius: 20px;
   font-size: 13px;
@@ -669,16 +666,6 @@ body {
   line-height: 1.4;
   margin: 0 0 9px;
   color: #1e293b;
-}
-
-.event-category {
-  display: inline-block;
-  background: #f1f5f9;
-  color: #475569;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 600;
 }
 
 .status-badge {
@@ -782,6 +769,7 @@ body {
   background: #fee2e2;
   color: #b91c1c;
   padding: 10px 14px;
+  margin-top: 12px;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
@@ -796,28 +784,6 @@ body {
 .cancel-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-}
-
-/* Messages */
-
-.success-message,
-.error-message {
-  padding: 13px 16px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-.success-message {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
-}
-
-.error-message {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
 }
 
 /* Empty state */
@@ -864,7 +830,7 @@ body {
   width: 36px;
   height: 36px;
   border: 4px solid #e2e8f0;
-  border-top-color: #4f46e5;
+  border-top-color: #3d8b68;
   border-radius: 50%;
   animation: registration-spin 0.8s linear infinite;
 }
@@ -911,7 +877,10 @@ body {
   }
 }
 
-/* Discover Amazing Events Banner */
+
+/* ==============================
+   DISCOVER AMAZING EVENTS BANNER
+================================ */
 
 .discover-banner {
   width: 100%;
@@ -922,16 +891,9 @@ body {
   margin-bottom: 35px;
   border-radius: 18px;
   overflow: hidden;
-
-  background: linear-gradient(
-    120deg,
-    #312e81 0%,
-    #4338ca 50%,
-    #6366f1 100%
-  );
-
-  color: #ffffff;
-  box-shadow: 0 8px 25px rgba(67, 56, 202, 0.2);
+  background: var(--brand-gradient);
+  color: #14532d;
+  box-shadow: 0 8px 25px rgba(61, 139, 104, 0.2);
 }
 
 .discover-banner-content {
@@ -943,7 +905,7 @@ body {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #c7d2fe;
+  color: #2f7a55;
   margin-bottom: 12px;
 }
 
@@ -951,13 +913,13 @@ body {
   font-size: 34px;
   font-weight: 800;
   margin: 0 0 12px;
-  color: #ffffff;
+  color: #14532d;
 }
 
 .discover-banner p {
   font-size: 15px;
   line-height: 1.7;
-  color: #e0e7ff;
+  color: #1f5f3f;
   margin: 0;
 }
 
@@ -974,4 +936,37 @@ body {
   .discover-banner p {
     font-size: 13px;
   }
+}
+
+
+/* ==============================
+   Framer motion styles
+================================ */
+.auth-page {
+  position: relative;
+  overflow: hidden; /* keeps the big text from causing scrollbars */
+}
+
+.auth-watermark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: clamp(1rem, 4vh, 2.5rem);
+  font-size: clamp(2.5rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: currentColor;
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1; /* keeps the form above the watermark */
 }

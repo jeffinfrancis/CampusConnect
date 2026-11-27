@@ -7,7 +7,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:5000', // Change 5000 to your Express server's port
+        target: 'http://localhost:5001', // Change 5000 to your Express server's port
         changeOrigin: true,
         secure: false,
       }

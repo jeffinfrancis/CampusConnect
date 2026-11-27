@@ -2,6 +2,9 @@
 .pending-events-page {
   width: 100%;
   padding: 28px;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: #14532d;
 }
 
 .pending-events-header {

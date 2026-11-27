@@ -3,8 +3,11 @@
     "concurrently": "^10.0.6"
   },
   "scripts": {
-  "server": "npx nodemon server/server.js",
-  "client": "npm run dev --prefix client",
-  "dev": "concurrently \"npm run server\" \"npm run client\""
-}
+    "server": "npx nodemon server/server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "cors": "^2.8.6"
+  }
 }

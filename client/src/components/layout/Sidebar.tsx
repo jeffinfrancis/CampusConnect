@@ -79,7 +79,7 @@ const Sidebar = () => {
       </nav>
 
       <div className="sidebar-footer">
-        CampusEvents © 2026
+        CampusConnect © 2026
       </div>
     </aside>
   );
