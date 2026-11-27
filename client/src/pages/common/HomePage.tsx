@@ -88,7 +88,7 @@ const HomePage = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
         <Link to="/" className="home-logo">
-          <GraduationCap size={27} />
+          <img src="/logo.png" alt="CampusConnect Logo" width={75} height={75} />
           <span>CampusConnect</span>
         </Link>
 
