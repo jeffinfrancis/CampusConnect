@@ -122,7 +122,7 @@ const EventList = () => {
       {message && <p className="success-message">{message}</p>}
       {error && <p className="event-error">{error}</p>}
 
-      <div className="event-list">
+      <div className="event-list" data-testid="event-list">
         {events.map((event) => (
           <EventCard
             key={event._id}

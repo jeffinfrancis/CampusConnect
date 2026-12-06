@@ -137,7 +137,7 @@ const BrowseEvents = () => {
       ) : (
         <div className="browse-events-grid">
           {filteredEvents.map((event) => (
-            <article className="browse-event-card" key={event._id}>
+            <article className="browse-event-card" key={event._id} data-testid="browse-event-card">
               <div className="browse-event-card-top">
                 <span className="browse-category">
                   {event.category}

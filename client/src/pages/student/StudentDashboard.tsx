@@ -3,6 +3,7 @@ import { CalendarDays, ClipboardList, UserRound } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
 import EventList from "../../components/events/EventList";
+import { Link } from "react-router-dom";
 
 const StudentDashboard = () => {
   const { user } = useAuth();
@@ -45,8 +46,9 @@ const StudentDashboard = () => {
             <UserRound size={24} />
           </div>
           <div>
-            <h3>My Account</h3>
+           <Link to="/student/profile" className="profile-link"> <h3>My Account</h3>
             <p>Manage your student profile.</p>
+            </Link>
           </div>
         </div>
       </section>

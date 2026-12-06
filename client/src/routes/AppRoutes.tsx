@@ -21,6 +21,7 @@ import PendingEvents from "../pages/admin/PendingEvents";
 import ManageEvents from "../pages/admin/ManageEvents";
 import BrowseEvents from "../pages/student/BrowseEvents";
 import EventDetails from "../pages/student/EventDetails";
+import StudentProfile from "../pages/student/StudentProfile";
 const DashboardHome = () => {
   const { user } = useAuth();
 
@@ -94,6 +95,7 @@ const AppRoutes = () => {
         element={<RoleLayout role="student" />}
       >
         <Route path="dashboard" element={<StudentDashboard />} />
+        <Route path="profile" element={<StudentProfile />} />
         <Route path="events" element={<BrowseEvents />} />
         <Route path="registrations" element={<MyRegistrations />} />
       </Route>

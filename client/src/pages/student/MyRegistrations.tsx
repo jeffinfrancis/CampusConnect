@@ -137,7 +137,7 @@ const MyRegistrations = () => {
             return (
               <article
                 className="registration-card"
-                key={registration._id}
+                key={registration._id} data-testid="registration-item"
               >
                 <div className="registration-card-header">
                   <div>

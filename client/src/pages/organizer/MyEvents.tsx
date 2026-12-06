@@ -269,7 +269,7 @@ const MyEvents = () => {
     events.filter((event) => event.status === status).length;
 
   return (
-    <div className="my-events-page">
+    <div className="my-events-page" >
       <div className="my-events-header">
         <div>
           <span className="my-events-label">ORGANIZER PORTAL</span>
@@ -383,7 +383,7 @@ const MyEvents = () => {
           )}
         </div>
       ) : (
-        <div className="my-events-list">
+        <div className="my-events-list" data-testid="organizer-event-item">
           {filteredEvents.map((event) => (
             <article className="my-event-card" key={event._id}>
               <div className="my-event-main">

@@ -1,0 +1,513 @@
+
+/* ================================
+   Student Profile Page
+   Admin Dashboard Theme
+================================ */
+
+.student-profile-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 28px 20px;
+  border-radius: 12px;
+  background: var(--brand-gradient);
+  color: #14532d;
+}
+
+.student-profile-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ================================
+   Page Header
+================================ */
+
+.profile-page-header {
+  margin-bottom: 28px;
+}
+
+.profile-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #E4F8EB;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.profile-page-header h1 {
+  margin: 0;
+  color: #14532d;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.profile-page-header p {
+  margin-top: 8px;
+  color: #1f5f3f;
+  font-size: 15px;
+}
+
+/* ================================
+   Cards
+================================ */
+
+.profile-card {
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #ededf2;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(25, 25, 50, 0.04);
+}
+
+/* ================================
+   Profile Header
+================================ */
+
+.profile-cover {
+  height: 120px;
+  background: linear-gradient(
+    120deg,
+    #1F5F3F,
+    #85c89d,
+    #14532D
+  );
+}
+
+.profile-header-content {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 0 24px 24px;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  margin-top: -48px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #eeeaff;
+  color: #1F5F3F;
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(25, 25, 50, 0.08);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-identity {
+  padding-bottom: 3px;
+}
+
+.profile-identity h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #292942;
+}
+
+.profile-identity p {
+  margin: 5px 0 10px;
+  color: #77778a;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+.profile-role-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e4f8eb;
+  color: #25834a;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* ================================
+   Completion Card
+================================ */
+
+.profile-completion-card {
+  padding: 24px;
+}
+
+.completion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.completion-header h3 {
+  margin: 0;
+  color: #292942;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.completion-header p {
+  margin-top: 6px;
+  color: #77778a;
+  font-size: 14px;
+}
+
+.completion-percentage {
+  color: #46a073;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.completion-track {
+  width: 100%;
+  height: 12px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eeeeF2;
+}
+
+.completion-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #E4F8EB, #25834a);
+  transition: width 0.4s ease;
+}
+
+.completion-hint {
+  margin-top: 10px;
+  color: #77778a;
+  font-size: 12px;
+}
+
+/* ================================
+   Form Header
+================================ */
+
+.profile-section-header {
+  padding: 24px;
+  border-bottom: 1px solid #ededf2;
+}
+
+.profile-section-header h3 {
+  margin: 0;
+  color: #292942;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.profile-section-header p {
+  margin-top: 7px;
+  color: #858598;
+  font-size: 13px;
+}
+
+/* ================================
+   Form Layout
+================================ */
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 24px;
+}
+
+.profile-form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-full-width {
+  grid-column: 1 / -1;
+}
+
+.profile-label {
+  margin-bottom: 8px;
+  color: #303047;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-required {
+  margin-left: 4px;
+  color: #c13e3e;
+}
+
+.profile-input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dedee8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #292942;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-input::placeholder {
+  color: #a1a1b0;
+}
+
+.profile-input:focus {
+  border-color: #9fedc6;
+  box-shadow: 0 0 0 3px rgba(101, 84, 192, 0.12);
+}
+
+.profile-select {
+  cursor: pointer;
+}
+
+.profile-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.profile-character-count {
+  margin-top: 6px;
+  color: #858598;
+  font-size: 12px;
+  text-align: right;
+}
+
+/* ================================
+   Feedback
+================================ */
+
+.profile-feedback {
+  padding: 0 24px;
+}
+
+.profile-alert {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.profile-alert-error {
+  border: 1px solid #fecaca;
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.profile-alert-success {
+  border: 1px solid #bbf7d0;
+  background: #e4f8eb;
+  color: #25834a;
+}
+
+/* ================================
+   Form Actions
+================================ */
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #ededf2;
+}
+
+.profile-button {
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.profile-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.profile-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.profile-button-primary {
+  background: #1F5F3F;
+  color: #ffffff;
+}
+
+.profile-button-primary:hover:not(:disabled) {
+  background: #4ca46f;
+}
+
+.profile-button-secondary {
+  border-color: #dedee8;
+  background: #ffffff;
+  color: #1F5F3F;
+}
+
+.profile-button-secondary:hover:not(:disabled) {
+  background: #f7f6fc;
+}
+
+/* ================================
+   Loading
+================================ */
+
+.profile-loading {
+  display: flex;
+  min-height: 400px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #94dcb8;
+}
+
+.profile-loading p {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.profile-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ace3c8;
+  border-top-color: #1F5F3F;
+  border-radius: 50%;
+  animation: profile-spin 0.8s linear infinite;
+}
+
+@keyframes profile-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: 768px) {
+  .student-profile-page {
+    padding: 24px 16px;
+  }
+
+  .profile-page-header h1 {
+    font-size: 28px;
+  }
+
+  .profile-cover {
+    height: 100px;
+  }
+
+  .profile-header-content {
+    gap: 14px;
+    padding: 0 18px 20px;
+  }
+
+  .profile-avatar {
+    width: 84px;
+    height: 84px;
+    margin-top: -40px;
+    font-size: 24px;
+  }
+
+  .profile-identity h2 {
+    font-size: 19px;
+  }
+
+  .profile-completion-card {
+    padding: 20px;
+  }
+
+  .profile-form-grid {
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .profile-section-header {
+    padding: 20px;
+  }
+
+  .profile-form-actions {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-full-width {
+    grid-column: auto;
+  }
+
+  .profile-header-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-identity {
+    padding-bottom: 0;
+  }
+
+  .completion-header {
+    align-items: flex-start;
+  }
+
+  .completion-percentage {
+    font-size: 21px;
+  }
+
+  .profile-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .profile-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .student-profile-page {
+    padding: 20px 12px;
+  }
+
+  .profile-page-header h1 {
+    font-size: 24px;
+  }
+
+  .profile-identity h2 {
+    font-size: 18px;
+  }
+
+  .profile-completion-card,
+  .profile-form-grid,
+  .profile-section-header {
+    padding: 16px;
+  }
+
+  .profile-form-actions {
+    padding: 16px;
+  }
+}

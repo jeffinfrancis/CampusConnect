@@ -27,7 +27,7 @@ const EventCard = ({
   const isPastEvent = new Date(event.eventDate) <= new Date();
 
   return (
-    <article className="event-card">
+    <article className="event-card" data-testid="event-card">
       <div className="event-card-top">
         <span className="event-category">{event.category}</span>
         <span className="event-status">{event.status}</span>

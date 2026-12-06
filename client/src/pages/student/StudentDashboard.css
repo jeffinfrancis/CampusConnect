@@ -1,0 +1,159 @@
+
+/* Student Profile Card */
+
+.dashboard-profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 24px;
+  margin: 24px 0;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dashboard-profile-avatar {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eef2ff;
+  color: #14532d;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.dashboard-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dashboard-profile-details h2 {
+  margin: 6px 0;
+  font-size: 21px;
+  color: #1f2937;
+}
+
+.dashboard-profile-details p {
+  margin: 0 0 6px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.profile-label {
+  color:  #25834a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.student-id {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.dashboard-profile-progress {
+  width: 280px;
+  max-width: 100%;
+}
+
+.profile-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #374151;
+  font-size: 13px;
+}
+
+.profile-progress-heading strong {
+  color: #4f46e5;
+}
+
+.profile-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e5e7eb;
+}
+
+.profile-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #4f46e5;
+  transition: width 0.3s ease;
+}
+
+.dashboard-profile-progress > p {
+  margin: 9px 0 12px;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.edit-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #14532d;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.edit-profile-link:hover,
+.stat-action-link:hover {
+  color: #25834a;
+  text-decoration: underline;
+}
+
+.stat-action-link {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 8px;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .dashboard-profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-profile-progress {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-profile-info {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-profile-avatar {
+    width: 62px;
+    height: 62px;
+    font-size: 21px;
+  }
+
+  .dashboard-profile-details h2 {
+    font-size: 18px;
+  }
+}

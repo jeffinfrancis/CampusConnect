@@ -134,9 +134,14 @@ const Login = () => {
         </form>
 
         <motion.p className="auth-footer" variants={item}>
-          Don't have an account? <Link to="/register">Register</Link>
+          Don't have an account? <Link to="/register">Register</Link>     
         </motion.p>
+        <br />
+         <Link to="/">
+    <span aria-hidden="true">←</span> Back to Home
+  </Link>
       </motion.div>
+      
     </div>
   );
 };

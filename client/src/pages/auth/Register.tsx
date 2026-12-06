@@ -187,6 +187,10 @@ const Register = () => {
         <motion.p className="auth-footer" variants={item}>
           Already have an account? <Link to="/login">Sign In</Link>
         </motion.p>
+        <br />
+        <Link to="/">
+    <span aria-hidden="true">←</span> Back to Home
+  </Link>
       </motion.div>
     </div>
   );

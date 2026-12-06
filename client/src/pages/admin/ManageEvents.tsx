@@ -291,7 +291,7 @@ const ManageEvents = () => {
                 return (
                   <tr key={event._id}>
                     <td>
-                      <div className="manage-event-title">
+                      <div className="manage-event-title" data-testid="admin-event-item">
                         <strong>{event.title}</strong>
                         <span>{event.category}</span>
                       </div>

@@ -26,7 +26,7 @@
 .browse-refresh-btn {
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: #1F5F3F;
   color: white;
   padding: 11px 18px;
   cursor: pointer;
@@ -34,7 +34,7 @@
 }
 
 .browse-refresh-btn:hover {
-  background: #1d4ed8;
+  background: #14532D
 }
 
 .browse-filters {
@@ -96,7 +96,7 @@
 .browse-category {
   display: inline-block;
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #1F5F3F;
   padding: 5px 10px;
   border-radius: 20px;
   font-size: 12px;
@@ -133,7 +133,7 @@
   display: block;
   text-align: center;
   text-decoration: none;
-  background: #2563eb;
+  background:   #25834a;
   color: white;
   padding: 11px 14px;
   border-radius: 6px;
@@ -142,7 +142,7 @@
 }
 
 .browse-view-btn:hover {
-  background: #1d4ed8;
+  background: #60d187;
 }
 
 .browse-empty,
