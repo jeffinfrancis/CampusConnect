@@ -1,9 +1,10 @@
-
 import express from "express";
 import {
   register,
   login,
-  getCurrentUser
+  getCurrentUser,
+  updateProfile,
+  changePassword,
 } from "../controllers/authController.js";
 
 import {
@@ -15,7 +16,9 @@ const router = express.Router();
 router.post("/register", register);
 router.post("/login", login);
 
-// Protected route
+// Protected routes
 router.get("/me", authenticate, getCurrentUser);
+router.put("/profile", authenticate, updateProfile);
+router.put("/password", authenticate, changePassword);
 
 export default router;

@@ -18,14 +18,13 @@ export const register = async (req, res) => {
     const body = req.body && typeof req.body === "object" ? req.body : {};
     const { name, email, password, role } = body;
 
-    // Validate required fields
     if (
       typeof name !== "string" ||
       typeof email !== "string" ||
       typeof password !== "string" ||
       !name.trim() ||
       !email.trim() ||
-      !password
+      !password.trim()
     ) {
       return res.status(400).json({
         message: "Please provide name, email and password",
@@ -35,7 +34,6 @@ export const register = async (req, res) => {
     const normalizedName = name.trim();
     const normalizedEmail = email.trim().toLowerCase();
 
-    // Validate password length
     if (password.length < 8) {
       return res.status(400).json({
         message: "Password must be at least 8 characters",
@@ -49,7 +47,6 @@ export const register = async (req, res) => {
       });
     }
 
-    // Check existing user
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
@@ -60,10 +57,8 @@ export const register = async (req, res) => {
       });
     }
 
-    // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Create user
     const user = await User.create({
       name: normalizedName,
       email: normalizedEmail,
@@ -71,7 +66,6 @@ export const register = async (req, res) => {
       role: role || "student",
     });
 
-    // Generate token
     const token = generateToken(user._id);
 
     return res.status(201).json({
@@ -84,7 +78,6 @@ export const register = async (req, res) => {
         role: user.role,
       },
     });
-
   } catch (error) {
     console.error("Registration error:", error);
 
@@ -106,7 +99,7 @@ export const register = async (req, res) => {
   }
 };
 
-
+// User login
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -117,7 +110,6 @@ export const login = async (req, res) => {
       });
     }
 
-    // Find user
     const user = await User.findOne({
       email: email.toLowerCase(),
     });
@@ -128,7 +120,6 @@ export const login = async (req, res) => {
       });
     }
 
-    // Compare password
     const isPasswordValid = await bcrypt.compare(
       password,
       user.password
@@ -140,7 +131,6 @@ export const login = async (req, res) => {
       });
     }
 
-    // Generate JWT
     const token = generateToken(user._id);
 
     return res.status(200).json({
@@ -153,7 +143,6 @@ export const login = async (req, res) => {
         role: user.role,
       },
     });
-
   } catch (error) {
     console.error("Login error:", error);
 
@@ -163,11 +152,141 @@ export const login = async (req, res) => {
   }
 };
 
-
-
+// Get authenticated user
 export const getCurrentUser = async (req, res) => {
   return res.status(200).json({
     message: "Authenticated successfully",
     user: req.user,
   });
+};
+
+// Update current user's profile (name / email)
+export const updateProfile = async (req, res) => {
+  try {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const { name, email } = body;
+
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({
+          message: "Name cannot be empty",
+        });
+      }
+      user.name = name.trim();
+    }
+
+    if (email !== undefined) {
+      if (typeof email !== "string" || !email.trim()) {
+        return res.status(400).json({
+          message: "Email cannot be empty",
+        });
+      }
+
+      const normalizedEmail = email.trim().toLowerCase();
+      const duplicate = await User.findOne({
+        email: normalizedEmail,
+        _id: { $ne: user._id },
+      });
+
+      if (duplicate) {
+        return res.status(409).json({
+          message: "Email is already in use",
+        });
+      }
+
+      user.email = normalizedEmail;
+    }
+
+    await user.save();
+
+    return res.status(200).json({
+      message: "Profile updated successfully",
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Email is already in use",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server error while updating profile",
+    });
+  }
+};
+
+// Change current user's password
+export const changePassword = async (req, res) => {
+  try {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const { currentPassword, newPassword } = body;
+
+    if (
+      typeof currentPassword !== "string" ||
+      typeof newPassword !== "string" ||
+      !currentPassword.trim() ||
+      !newPassword.trim()
+    ) {
+      return res.status(400).json({
+        message: "Please provide currentPassword and newPassword",
+      });
+    }
+
+    if (newPassword.length < 8) {
+      return res.status(400).json({
+        message: "New password must be at least 8 characters",
+      });
+    }
+
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        message: "Current password is incorrect",
+      });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    return res.status(200).json({
+      message: "Password updated successfully",
+    });
+  } catch (error) {
+    console.error("Change password error:", error);
+
+    return res.status(500).json({
+      message: "Server error while changing password",
+    });
+  }
 };
