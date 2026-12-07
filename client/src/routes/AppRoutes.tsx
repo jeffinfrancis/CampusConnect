@@ -1,4 +1,3 @@
-
 import {
   Navigate,
   Route,
@@ -8,6 +7,8 @@ import {
 import { useAuth } from "../context/AuthContext";
 import Login from "../pages/auth/Login";
 import HomePage from "../pages/common/HomePage";
+import Profile from "../pages/common/Profile";
+import Calendar from "../pages/common/Calendar";
 import Register from "../pages/auth/Register";
 import DashboardLayout from "../components/layout/DashboardLayout";
 import StudentDashboard from "../pages/student/StudentDashboard";
@@ -21,24 +22,13 @@ import PendingEvents from "../pages/admin/PendingEvents";
 import ManageEvents from "../pages/admin/ManageEvents";
 import BrowseEvents from "../pages/student/BrowseEvents";
 import EventDetails from "../pages/student/EventDetails";
-import StudentProfile from "../pages/student/StudentProfile";
-const DashboardHome = () => {
-  const { user } = useAuth();
 
-  return (
-    <div className="dashboard-welcome">
-      <h1>Hello, {user?.name}!</h1>
-      <p>
-        Welcome to your CampusEvents {user?.role} dashboard.
-      </p>
-    </div>
-  );
-};
+const VALID_ROLES = ["student", "organizer", "admin"];
 
 const RoleLayout = ({ role }: { role: string }) => {
   const { user, isAuthenticated } = useAuth();
 
-  if (!isAuthenticated || !user) {
+  if (!isAuthenticated || !user || !VALID_ROLES.includes(user.role)) {
     return <Navigate to="/" replace />;
   }
 
@@ -52,8 +42,12 @@ const RoleLayout = ({ role }: { role: string }) => {
 const AppRoutes = () => {
   const { isAuthenticated, user } = useAuth();
 
-  const homePath = isAuthenticated && user
-    ? `/${user.role}/dashboard`
+  const hasValidRole = Boolean(
+    isAuthenticated && user && VALID_ROLES.includes(user.role)
+  );
+
+  const homePath = hasValidRole
+    ? `/${user!.role}/dashboard`
     : "/";
 
   return (
@@ -61,7 +55,7 @@ const AppRoutes = () => {
       <Route
         path="/"
         element={
-          isAuthenticated && user
+          hasValidRole
             ? <Navigate to={homePath} replace />
             : <HomePage />
         }
@@ -70,7 +64,7 @@ const AppRoutes = () => {
       <Route
         path="/login"
         element={
-          isAuthenticated
+          hasValidRole
             ? <Navigate to={homePath} replace />
             : <Login />
         }
@@ -79,23 +73,26 @@ const AppRoutes = () => {
       <Route
         path="/register"
         element={
-          isAuthenticated
+          hasValidRole
             ? <Navigate to={homePath} replace />
             : <Register />
         }
       />
-{/* Public event details route */}
-<Route
-  path="/events/:id"
-  element={<EventDetails />}
-/>
+
+      {/* Public event details route */}
+      <Route
+        path="/events/:id"
+        element={<EventDetails />}
+      />
+
       {/* Student routes */}
       <Route
         path="/student"
         element={<RoleLayout role="student" />}
       >
         <Route path="dashboard" element={<StudentDashboard />} />
-        <Route path="profile" element={<StudentProfile />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="calendar" element={<Calendar />} />
         <Route path="events" element={<BrowseEvents />} />
         <Route path="registrations" element={<MyRegistrations />} />
       </Route>
@@ -105,7 +102,9 @@ const AppRoutes = () => {
         path="/organizer"
         element={<RoleLayout role="organizer" />}
       >
-        <Route path="dashboard" element={<OrganizerDashboard  />} />
+        <Route path="dashboard" element={<OrganizerDashboard />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="calendar" element={<Calendar />} />
         <Route path="events" element={<MyEvents />} />
         <Route path="events/create" element={<CreateEvent />} />
         <Route path="participants" element={<OrganizerParticipants />} />
@@ -117,6 +116,8 @@ const AppRoutes = () => {
         element={<RoleLayout role="admin" />}
       >
         <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="profile" element={<Profile />} />
+        <Route path="calendar" element={<Calendar />} />
         <Route path="events/pending" element={<PendingEvents />} />
         <Route path="events" element={<ManageEvents />} />
       </Route>
