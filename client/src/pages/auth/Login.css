@@ -1,0 +1,49 @@
+/* Login page: homepage hero with the login card on the right.
+   Only uses new class names, so HomePage is not affected. */
+
+.login-hero-layout {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 420px);
+  align-items: center;
+  gap: 3rem;
+}
+
+/* Left-align the hero text when it sits beside the card */
+.login-hero-layout .hero-content {
+  text-align: left;
+}
+.login-hero-layout .hero-actions {
+  justify-content: flex-start;
+}
+
+.login-hero-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 0 0 auto;
+}
+
+.login-hero-card form button {
+  width: 100%;
+}
+
+/* Tablet and mobile: stack the card under the hero text */
+@media (max-width: 900px) {
+  .login-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .login-hero-layout .hero-content {
+    text-align: center;
+  }
+  .login-hero-layout .hero-actions {
+    justify-content: center;
+  }
+
+  .login-hero-card {
+    margin: 0 auto;
+  }
+}
