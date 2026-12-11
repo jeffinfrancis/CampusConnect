@@ -80,10 +80,10 @@ const AppRoutes = () => {
       />
 
       {/* Public event details route */}
-      <Route
+      {/* <Route
         path="/events/:id"
         element={<EventDetails />}
-      />
+      /> */}
 
       {/* Student routes */}
       <Route
