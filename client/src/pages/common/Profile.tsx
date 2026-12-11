@@ -221,7 +221,7 @@ const Profile = () => {
                 fontWeight: 600,
                 textTransform: "capitalize",
                 backgroundColor: "#eef2ff",
-                color: "#46e551",
+                color: "#86d3ab",
               }}
             >
               <Shield size={13} /> {user.role}
@@ -357,7 +357,7 @@ const Profile = () => {
                 padding: "0.65rem 1.2rem",
                 borderRadius: "8px",
                 border: "none",
-                backgroundColor: "#46e551",
+                backgroundColor: "#165d1bff",
                 color: "#ffffff",
                 fontWeight: 600,
                 cursor: "pointer",

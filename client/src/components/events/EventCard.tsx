@@ -1,7 +1,6 @@
 
 import { CalendarDays, MapPin, Users } from "lucide-react";
 import type { Event } from "../../types";
-
 interface EventCardProps {
   event: Event;
   onRegister?: (eventId: string) => void;

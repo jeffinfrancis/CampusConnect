@@ -94,6 +94,7 @@ const AppRoutes = () => {
         <Route path="profile" element={<Profile />} />
         <Route path="calendar" element={<Calendar />} />
         <Route path="events" element={<BrowseEvents />} />
+        <Route path="events/:id" element={<EventDetails />} />
         <Route path="registrations" element={<MyRegistrations />} />
       </Route>
 

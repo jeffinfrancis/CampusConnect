@@ -202,7 +202,7 @@ const BrowseEvents = () => {
 
 
               <Link
-                to={`/events/${event._id}`}
+                to={`/student/events/${event._id}`}
                 className="browse-view-btn"
               >
                 View Details & Register
